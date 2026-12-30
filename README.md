@@ -1,2 +1,67 @@
-# sova-smart-glasses
-The first Moroccan AI smart glasses, built for visually impaired users. Darija and English, a 3D-printed frame and a Raspberry Pi. Joint 1st, AUI Innovation Fair 2026.
+# SOVA · AI smart glasses
+
+> The first Moroccan AI smart glasses, built for visually impaired users.
+
+**Joint 1st place · Most Innovative Capstone Project · AUI Innovation Fair, Fall 2026.** [Award announcement](https://aui.ma/news/human-intelligence-meets-ai-at-the-first-aui-innovation-fair)
+
+[**Explore SOVA on my portfolio**](https://www.meriemlmoubariki.pro/work/sova) · [Try the audio queue](https://myriamlmiii.github.io/myriamlmiii/#sova) · [View the 3D frame](hardware/sova_glasses.stl)
+
+![SOVA prototype with camera mounted on the 3D-printed glasses](hardware/glasses_front.jpg)
+
+A wearer can ask what a sign says in Moroccan Darija or English. If a warning arrives while SOVA is speaking, the audio queue can interrupt the description. The prototype supplements a cane and mobility training.
+
+## Architecture
+
+```mermaid
+flowchart TD
+  A["Raspberry Pi 4 · camera and microphone"] --> B["Vision · YOLOv8 / YOLO11, MiDaS and OCR"]
+  A --> C["Speech · Whisper with LoRA"]
+  B --> D["Tracking and warning rules"]
+  B --> E["Grounded answers"]
+  C --> E
+  E --> F["Optional language model · Ollama or Gemini"]
+  E --> G["Speech · Piper TTS"]
+  F --> G
+  G --> H["Audio queue"]
+  D -->|Interrupt| H
+  H --> I["Earpiece"]
+```
+
+The Pi is a wearable client. Some configurations use a separate inference server. The diagram groups components explored during development. The warning path bypasses the language model.
+
+## Performance
+
+| Check | Earlier | Later | Conditions |
+| --- | ---: | ---: | --- |
+| Handled requests | 307/420 (73%) | 391/420 (93%) | Same bilingual replay, 84 fixed and zero regressions |
+| Intent routing | 39/83 (47.0%) | 72/83 (86.7%) | First run on unseen typed utterances |
+| Median end of question to first sound | 4.40 s | 0.94 s | 30 live turns vs 39 replay turns with different speech pipelines |
+| Pi camera FPS | — | — | No sustained capture log |
+| Pi battery runtime | — | — | No full discharge test |
+
+The 420-turn replay used synthetic speech and recorded frames. Its errors informed the fixes. The held-out routing check tests a narrower task. The voice timings do not isolate hardware speed.
+
+## Frame and assembly
+
+| Onshape CAD | Raspberry Pi and printed frame |
+| --- | --- |
+| ![Glasses in Onshape](hardware/cad_onshape_latest.jpg) | ![Belt pack and glasses](hardware/pi4_and_glasses.jpg) |
+
+![Exploded view of printed parts and camera board](hardware/cad_v4_exploded.png)
+
+[Inspect the STL in GitHub](hardware/sova_glasses.stl) · [Download the STL](https://raw.githubusercontent.com/myriamlmiii/sova-smart-glasses/main/hardware/sova_glasses.stl)
+
+## Reproduce a device measurement
+
+The optional utility below exports your own compatible Ultralytics detector and measures CPU inference separately from capture, speech and networking. Run the export on a development machine, then copy the resulting ONNX file to the Pi. For INT8 calibration use your own representative data and compare detection quality before accepting a change.
+
+```sh
+pip install ultralytics onnx
+yolo export model=detector.pt format=onnx imgsz=320 dynamic=False simplify=False
+# On the target device with Python 3.10+
+pip install numpy onnxruntime
+python device.py detector.onnx --runs 100
+python -m unittest
+```
+
+The benchmark uses synthetic tensors. Its calls per second are model throughput, not camera FPS. [device.py](device.py) also contains an offline fallback that can announce loss of connectivity using local audio. It discards stale scene descriptions and keeps locally generated warnings ahead of narration. These utilities are independent of the original firmware. No model weights, recordings or user data are bundled.
