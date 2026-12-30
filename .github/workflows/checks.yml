@@ -4,7 +4,7 @@ permissions:
   contents: read
 jobs:
   tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -13,6 +13,6 @@ jobs:
       - run: python3 -m unittest discover -v
       - name: Exercise INT8 conversion on a synthetic convolution
         run: |
-          python3 -m venv /tmp/sova-ci
-          /tmp/sova-ci/bin/pip install numpy==2.2.6 onnx==1.18.0 onnxruntime==1.22.1
+          python3.12 -m venv /tmp/sova-ci
+          /tmp/sova-ci/bin/pip install --only-binary=:all: numpy==2.2.6 onnx==1.18.0 onnxruntime==1.22.1
           /tmp/sova-ci/bin/python smoke_onnx.py
