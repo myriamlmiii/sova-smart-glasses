@@ -6,7 +6,10 @@
 
 [**Explore SOVA on my portfolio**](https://www.meriemlmoubariki.pro/work/sova) · [Watch the 34-second demo](demo.mp4) · [Try the audio queue](https://myriamlmiii.github.io/myriamlmiii/#sova) · [View the 3D frame](hardware/sova_glasses.stl)
 
-![SOVA prototype with camera mounted on the 3D-printed glasses](hardware/glasses_front.jpg)
+<p align="center">
+  <a href="https://www.meriemlmoubariki.pro/work/sova"><img width="26%" src="hardware/sova-worn.jpg" alt="Meriem wearing the SOVA glasses with the camera at eye level"></a>
+  <a href="https://www.meriemlmoubariki.pro/work/sova"><img width="69%" src="hardware/sova-kit.jpg" alt="SOVA glasses, Raspberry Pi in its red case, battery pack and earbuds"></a>
+</p>
 
 A wearer can ask what a sign says in Moroccan Darija or English. If a warning arrives while SOVA is speaking, the audio queue can interrupt the description. The prototype supplements a cane and mobility training.
 
@@ -42,6 +45,8 @@ The Pi is a wearable client. Some configurations use a separate inference server
 The 420-turn replay used synthetic speech and recorded frames. Its errors informed the fixes. The held-out routing check tests a narrower task. The voice timings do not isolate hardware speed.
 
 ## Frame and assembly
+
+[Inspect the camera mount on the first prototype](hardware/glasses_front.jpg)
 
 | Onshape CAD | Raspberry Pi and printed frame |
 | --- | --- |
