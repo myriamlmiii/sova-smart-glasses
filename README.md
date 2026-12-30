@@ -65,3 +65,15 @@ python -m unittest
 ```
 
 The benchmark uses synthetic tensors. Its calls per second are model throughput, not camera FPS. [device.py](device.py) also contains an offline fallback that can announce loss of connectivity using local audio. It discards stale scene descriptions and keeps locally generated warnings ahead of narration. These utilities are independent of the original firmware. No model weights, recordings or user data are bundled.
+
+### Compare an INT8 export
+
+The [calibration script](quantize.py) accepts one preprocessed float32 tensor per local NPY file with shape matching the exported model, for example `[1, 3, 320, 320]`. Use the same resizing, letterboxing and normalization as the detector. Keep calibration images separate from the evaluation set. The script checks that quantization happened and that the new graph loads.
+
+```sh
+pip install numpy==2.2.6 onnx==1.18.0 onnxruntime==1.22.1
+python quantize.py detector.onnx calibration/ detector-int8.onnx
+python device.py detector-int8.onnx --runs 100
+```
+
+Compare both exports on the same hardware and input size. Check missed detections by class on held-out scenes before drawing conclusions about the latency tradeoff. [CI](https://github.com/myriamlmiii/sova-smart-glasses/actions) checks the conversion and timing utilities using a synthetic convolution only.
