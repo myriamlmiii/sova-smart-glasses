@@ -7,7 +7,7 @@
 [**Explore SOVA on my portfolio**](https://www.meriemlmoubariki.pro/work/sova) · [Watch the 34-second demo](demo.mp4) · [Try the audio queue](https://myriamlmiii.github.io/myriamlmiii/#sova) · [View the 3D frame](hardware/sova_glasses.stl)
 
 <p align="center">
-  <a href="https://www.meriemlmoubariki.pro/work/sova"><img width="44%" src="hardware/sova-portrait.jpg" alt="Meriem Lmoubariki wearing the SOVA smart glasses, with both cameras at eye level"></a>
+  <a href="https://www.meriemlmoubariki.pro/work/sova"><img width="44%" src="hardware/sova-in-use.jpg" alt="Meriem Lmoubariki wearing the SOVA smart glasses, with both cameras at eye level"></a>
   <a href="https://www.meriemlmoubariki.pro/work/sova"><img width="52%" src="hardware/sova-kit.jpg" alt="SOVA glasses, Raspberry Pi in its red case, battery pack and earbuds"></a>
 </p>
 
