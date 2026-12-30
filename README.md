@@ -4,7 +4,7 @@
 
 **Joint 1st place · Most Innovative Capstone Project · AUI Innovation Fair, Fall 2026.** [Award announcement](https://aui.ma/news/human-intelligence-meets-ai-at-the-first-aui-innovation-fair)
 
-[**Explore SOVA on my portfolio**](https://www.meriemlmoubariki.pro/work/sova) · [Try the audio queue](https://myriamlmiii.github.io/myriamlmiii/#sova) · [View the 3D frame](hardware/sova_glasses.stl)
+[**Explore SOVA on my portfolio**](https://www.meriemlmoubariki.pro/work/sova) · [Watch the 34-second demo](demo.mp4) · [Try the audio queue](https://myriamlmiii.github.io/myriamlmiii/#sova) · [View the 3D frame](hardware/sova_glasses.stl)
 
 ![SOVA prototype with camera mounted on the 3D-printed glasses](hardware/glasses_front.jpg)
 
