@@ -46,8 +46,6 @@ The 420-turn replay used synthetic speech and recorded frames. Its errors inform
 
 ## Frame and assembly
 
-[Inspect the camera mount on the first prototype](hardware/glasses_front.jpg)
-
 | Onshape CAD | Raspberry Pi and printed frame |
 | --- | --- |
 | ![Glasses in Onshape](hardware/cad_onshape_latest.jpg) | ![Belt pack and glasses](hardware/pi4_and_glasses.jpg) |
