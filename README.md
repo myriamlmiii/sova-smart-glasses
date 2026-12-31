@@ -39,8 +39,6 @@ The Pi is a wearable client. Some configurations use a separate inference server
 | Handled requests | 307/420 (73%) | 391/420 (93%) | Same bilingual replay, 84 fixed and zero regressions |
 | Intent routing | 39/83 (47.0%) | 72/83 (86.7%) | First run on unseen typed utterances |
 | Median end of question to first sound | 4.40 s | 0.94 s | 30 live turns vs 39 replay turns with different speech pipelines |
-| Pi camera FPS | — | — | No sustained capture log |
-| Pi battery runtime | — | — | No full discharge test |
 
 The 420-turn replay used synthetic speech and recorded frames. Its errors informed the fixes. The held-out routing check tests a narrower task. The voice timings do not isolate hardware speed.
 
