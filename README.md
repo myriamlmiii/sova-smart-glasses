@@ -7,8 +7,8 @@
 [**Explore SOVA on my portfolio**](https://www.meriemlmoubariki.pro/work/sova) · [Watch the 34-second demo](demo.mp4) · [Try the audio queue](https://myriamlmiii.github.io/myriamlmiii/#sova) · [View the 3D frame](hardware/sova_glasses.stl)
 
 <p align="center">
-  <a href="https://www.meriemlmoubariki.pro/work/sova"><img width="44%" src="hardware/sova-in-use.jpg" alt="Meriem Lmoubariki wearing the SOVA smart glasses, with both cameras at eye level"></a>
-  <a href="https://www.meriemlmoubariki.pro/work/sova"><img width="52%" src="hardware/sova-kit.jpg" alt="SOVA glasses, Raspberry Pi in its red case, battery pack and earbuds"></a>
+  <a href="https://www.meriemlmoubariki.pro/work/sova"><img width="49%" src="hardware/sova-in-use.jpg" alt="Meriem Lmoubariki wearing the SOVA smart glasses, with both cameras at eye level"></a>
+  <a href="hardware/sova_glasses.stl"><picture><source media="(prefers-reduced-motion: reduce)" srcset="hardware/sova-turntable.jpg"><img width="49%" src="hardware/sova-turntable.webp" alt="360° render of the SOVA frame. Open the 3D model."></picture></a>
 </p>
 
 A wearer can ask what a sign says in Moroccan Darija or English. If a warning arrives while SOVA is speaking, the audio queue can interrupt the description. The prototype supplements a cane and mobility training.
